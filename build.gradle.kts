@@ -16,7 +16,7 @@ dependencies {
     // https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
         // Target: PyCharm Community 2025.2 — covers Pro as well via inheritance
-        pycharmCommunity("2025.2.6.2")
+        pycharmCommunity("2025.2.2")
         testFramework(TestFrameworkType.Platform)
     }
 }
