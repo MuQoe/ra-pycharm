@@ -1,0 +1,48 @@
+<!-- Plugin Configuration File: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <id>com.muqoe.ra-pycharm</id>
+    <name>RA — Research Assistant Control Panel</name>
+    <vendor email="huangtianyu0815@gmail.com" url="https://github.com/MuQoe/ra-pycharm">MuQoe</vendor>
+    <description><![CDATA[
+        <p><b>Research Assistant (RA) Control Panel for PyCharm</b>.</p>
+        <p>Companion plugin for the
+        <a href="https://github.com/MuQoe/research-assistant">research-assistant</a>
+        Claude Code plugin. Provides an in-IDE panel to:</p>
+        <ul>
+            <li>Launch RA skills (<code>ra:research-loop</code>, <code>ra:auto</code>, <code>ra:ideate</code>, <code>ra:milestone</code>, <code>ra:run</code>, <code>ra:debug</code>, …) with one click.</li>
+            <li>View the current PRD / spec / milestone documents with live markdown rendering.</li>
+            <li>Stream <code>claude</code> CLI agent output without leaving the IDE.</li>
+            <li>Browse <code>.omc/ra/</code> research artifacts (ideate verdicts, milestone post-execution logs, experiment registry).</li>
+            <li>Get notified when the agent finishes modifying files — diff is viewed via the IDE's built-in <i>Local Changes</i> tool window (Alt+0).</li>
+        </ul>
+        <p>This plugin does <b>not</b> reimplement the RA agent. It is a thin IDE-side control surface; the agent runs as a <code>claude</code> CLI subprocess.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.python</depends>
+
+    <resource-bundle>messages.RaBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow
+            id="RA"
+            anchor="right"
+            icon="AllIcons.Actions.Lightning"
+            factoryClass="com.muqoe.rapycharm.RaToolWindowFactory"/>
+
+        <statusBarWidgetFactory
+            implementation="com.muqoe.rapycharm.statusbar.RaStatusBarWidgetFactory"
+            id="com.muqoe.rapycharm.statusbar"
+            order="last"/>
+
+        <notificationGroup
+            id="RA Notifications"
+            displayType="BALLOON"
+            isLogByDefault="true"/>
+    </extensions>
+
+    <projectListeners>
+        <listener
+            class="com.muqoe.rapycharm.vfs.AgentFileListener"
+            topic="com.intellij.openapi.vfs.newvfs.BulkFileListener"/>
+    </projectListeners>
+</idea-plugin>
